@@ -1,0 +1,53 @@
+mvn -o -B clean verify
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.889 s -- in dev.reviewroom.StartupSmokeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.732 s -- in dev.reviewroom.ProjectRoomApiTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.386 s -- in dev.reviewroom.ReviewApiTest
+RELEASE 01: #1 USER, #2 PRODUCT queue, #3 BACKEND @测试, #4 QA replies to #3
+RELEASE 02: #5 superseded, #6 live constraint, #7–#9 adopt scope; SSE restores #1–#9
+RELEASE 03: decision sources #6/#7, todo source #9; DB has 1 decision, 1 pending question, 1 todo
+RELEASE 04: application restarted, new conversations reflect OPEN then DONE and source resolves
+RELEASE 05: second project sees no records and receives 404 for source from first project
+RELEASE 06: demo 100 ms timeout recorded FAILED/MODEL_TIMEOUT; restart and @测试 restore replies
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.288 s -- in dev.reviewroom.FirstReleaseAcceptanceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.168 s -- in dev.reviewroom.AssistantApiTest
+[WARNING] Tests run: 7, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 3.226 s -- in dev.reviewroom.DiscussionTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.029 s -- in dev.reviewroom.DatabaseRestartTest
+[WARNING] Tests run: 26, Failures: 0, Errors: 0, Skipped: 1
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-03T21:11:41+08:00
+
+mvn -o -B -Dtest=FirstReleaseAcceptanceTest test
+RELEASE 01: #1 USER, #2 PRODUCT queue, #3 BACKEND @测试, #4 QA replies to #3
+RELEASE 02: #5 superseded, #6 live constraint, #7–#9 adopt scope; SSE restores #1–#9
+RELEASE 03: decision sources #6/#7, todo source #9; DB has 1 decision, 1 pending question, 1 todo
+RELEASE 04: application restarted, new conversations reflect OPEN then DONE and source resolves
+RELEASE 05: second project sees no records and receives 404 for source from first project
+RELEASE 06: demo 100 ms timeout recorded FAILED/MODEL_TIMEOUT; restart and @测试 restore replies
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.500 s -- in dev.reviewroom.FirstReleaseAcceptanceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+首次主流程失败（修复前）
+  "优先明确首版范围。讨论原文：“首版只做站内确认”"
+but could not find:
+  "优先明确首版范围。讨论原文：“首版只做站内确认”"
+but could not find:
+[INFO] BUILD FAILURE
+
+JAR 在文件型 H2 上启动（非 Web）
+2026-12-03T21:13:38.282+08:00  INFO 91432 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:/tmp/devroom-accept-h2.ehDb3a/offline user=SA
+2026-12-03T21:13:38.526+08:00  INFO 91432 --- [           main] dev.reviewroom.ReviewRoomApplication     : Started ReviewRoomApplication in 0.894 seconds (process running for 1.1)
+
+JAR 使用回环 TCP 端口启动
+Caused by: java.net.SocketException: Operation not permitted
+
+MySQL 初始化
+2026-12-03T13:08:12.384455Z 0 [System] [MY-013169] [Server] /usr/local/mysql-8.0.42-macos15-arm64/bin/mysqld (mysqld 8.0.42) initializing of server in progress as process 90067
+2026-12-03T13:08:12Z UTC - mysqld got signal 11 ;
+6   mysqld                              0x0000000105213d2c delegates_init() + 40
+
+真实适配器的回环 HTTP 协议参数
+    <skipped type="org.opentest4j.TestAbortedException"><![CDATA[org.opentest4j.TestAbortedException: Assumption failed: This environment forbids binding a loopback socket
+
+node scripts/check-workbench.cjs
+Client checks passed for deep links, request ID reuse, reconnect, stale snapshots, model failure and room isolation.

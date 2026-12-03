@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>DevRoom · 方案评审室</title>
+  <link rel="stylesheet" href="/workbench.css">
+  <script type="module" src="/workbench.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <button id="nav-toggle" class="compact" aria-controls="navigation" aria-expanded="false">项目</button>
+    <div class="brand"><span class="brand-icon" aria-hidden="true">D</span> DevRoom <span class="brand-detail">方案评审室</span></div>
+    <div class="header-tools">
+      <span id="mode" class="badge">正在读取模式</span>
+      <button id="review-toggle" class="compact" aria-controls="review" aria-expanded="false">记录</button>
+    </div>
+  </header>
+  <div class="workspace" id="workspace">
+    <nav id="navigation" aria-label="项目与会话">
+      <div class="section-heading"><label for="project">项目</label><button id="new-project" class="subtle">＋ 新建项目</button></div>
+      <select id="project"></select>
+      <div id="navigation-error"></div>
+      <section class="nav-section">
+        <div class="section-heading"><h2>评审室</h2><button id="new-room" class="subtle" disabled>＋ 发起评审</button></div>
+        <div id="rooms" class="nav-list"></div>
+      </section>
+      <section class="nav-section">
+        <div class="section-heading"><h2>个人对话</h2><button id="new-conversation" class="subtle" disabled>＋ 新对话</button></div>
+        <div id="conversations" class="nav-list"></div>
+      </section>
+    </nav>
+    <main id="chat">
+      <div class="chat-head">
+        <div><p id="context" class="context"></p><h1 id="title">方案评审工作台</h1><p id="status" class="status" role="status"></p></div>
+        <div class="chat-actions">
+          <button id="goal" hidden>评审目标</button>
+          <button id="open-from-goal" hidden>发起评审</button>
+          <button id="pause" hidden>暂停讨论</button>
+        </div>
+      </div>
+      <div id="timeline" class="timeline" aria-label="会话消息" tabindex="0"></div>
+      <footer id="composer" hidden>
+        <div id="chat-error" aria-live="polite"></div>
+        <div id="reference" hidden></div>
+        <div id="mention-options" class="mention-options" role="group" aria-label="点名角色" hidden></div>
+        <form id="send-form">
+          <textarea id="message" rows="3" maxlength="3000" aria-label="消息"></textarea>
+          <div class="composer-tools">
+            <button id="mention" type="button" class="subtle" aria-label="点名角色">@</button>
+            <small>Enter 发送 · Shift + Enter 换行</small>
+            <button id="send" class="primary" type="submit">发送</button>
+          </div>
+        </form>
+      </footer>
+    </main>
+    <aside id="review" aria-label="成员与评审记录">
+      <section id="members-section" hidden><h2>群成员</h2><div id="members"></div></section>
+      <section id="draft-section" hidden>
+        <div class="section-heading"><h2>决策草稿</h2><button id="generate" disabled>生成草稿</button></div>
+        <div id="draft-error" aria-live="polite"></div>
+        <div id="drafts"></div>
+      </section>
+      <section>
+        <div class="section-heading"><h2>项目记录</h2><button id="refresh-records" class="subtle" disabled>刷新</button></div>
+        <div id="records"></div>
+      </section>
+    </aside>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="dialog-form">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-fields"></div>
+      <div id="dialog-error" aria-live="polite"></div>
+      <div class="dialog-actions"><button id="dialog-cancel" type="button">取消</button><button id="dialog-submit" class="primary" type="submit"></button></div>
+    </form>
+  </dialog>
+</body>
+</html>
